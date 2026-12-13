@@ -11,6 +11,6 @@ One desktop app to chat with all your AIs on your own subscriptions.
 
 [Latest release](https://github.com/darealKin/Plenara-AI/releases/latest)
 
-[Terms of Service](TERMS.md) · [Privacy Notice](PRIVACY.md) · official.plenara.app@gmail.com
+[Terms of Service](addons/TERMS.md) · [Privacy Notice](addons/PRIVACY.md) · official.plenara.app@gmail.com
 
 Made by darealKin. Not made or endorsed by Anthropic, OpenAI, Google, GitHub, Microsoft or xAI.
