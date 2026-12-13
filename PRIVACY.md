@@ -10,7 +10,7 @@ Version 1.0. Draft for legal review, not yet in force.
 
 1.1 Plenara is a free desktop app for Windows and Linux made by darealKin, the independent developer of Plenara ("we", "us"). For any personal data we receive ourselves, such as an email you send us, we are the data controller.
 
-1.2 This notice explains what personal data Plenara handles, where it goes and what your rights are. It forms part of the [Plenara Terms of Service](https://github.com/darealKin/Plenara-AI/blob/main/TERMS.md) (section 1.4 of the Terms). Capitalised words, such as Provider, Provider Tool, Usage Saver and Remote Configuration, have the same meaning as in the Terms.
+1.2 This notice explains what personal data Plenara handles, where it goes and what your rights are. It forms part of the [Plenara Terms of Service](https://github.com/darealKin/Plenara-AI/blob/main/TERMS.md) (section 1.4 of the Terms). Capitalised words, such as Provider, Provider Tool and Usage Saver, have the same meaning as in the Terms.
 
 1.3 Plenara is not made or endorsed by any AI company. This notice does not cover how Providers, Provider Tools, GitHub or other third parties handle your data. Their own privacy policies do.
 
@@ -25,7 +25,7 @@ Version 1.0. Draft for legal review, not yet in force.
 - the account labels, usage notes, limits and reset times you enter;
 - the usage readings that the Provider Tools report, such as how much of your plan's 5-hour and weekly limits is used, when they reset, and how full a chat's context window is. For ChatGPT, Plenara reads these from the session log that the Codex tool keeps on your computer, and by asking the Codex tool on your computer; it reads only the usage lines it needs and doesn't copy or send that log;
 - the email address, name, plan and workspace of each signed-in account, where the Provider Tool reports them: for Claude, from the Claude Code tool's sign-in status and the display name in its own profile file; for ChatGPT, by asking the Codex tool on your computer (the Codex tool may contact OpenAI with its own sign-in to answer, as it does when you use it). Plenara reads no tokens or passwords for this, and shows these details only in the app on your computer. For other services, only what you type in yourself, marked as typed by you. A backup file keeps what you typed, not what the Provider Tools reported;
-- your settings, such as theme, hotkeys and whether Usage Saver is on;
+- your settings, such as theme, hotkeys and whether Usage Saver is on, and anything you set in Settings > Config (a minimum version, a banner, AIs you switched off), which a backup file does not include;
 - if you open an AI's web chat in Plenara, the cookies and site data of that website (such as claude.ai or chatgpt.com), kept separately for each account so that you stay signed in there. Plenara doesn't read, copy or send anything from these pages: what you type there goes straight to that Provider's website, as it would in your own browser. "Sign out of ... here" on the web chat window, or removing the account, deletes this data;
 - whether Claude Code reported that an account's plan can't use it, and a limit's reset time if you note one from the web chat yourself;
 - crash-recovery drafts, so an unsent message can be restored after a crash;
@@ -46,9 +46,8 @@ Version 1.0. Draft for legal review, not yet in force.
 3.1 Apart from running the Provider Tools you choose (section 4), Plenara itself connects to the internet only for these purposes:
 
 - (a) **Updates:** checking for and downloading new versions from the official Plenara releases repository on GitHub.
-- (b) **Remote Configuration:** downloading signed settings from GitHub, such as the minimum version, notice banners and kill switches. Remote Configuration contains only settings and messages and collects nothing from your computer.
-- (c) **Usage Saver,** only if you turn it on: downloading and updating the signed Usage Saver files from Plenara's public downloads repository on GitHub.
-- (d) **One-click setup,** only when you ask for it: downloading a Provider Tool from that tool's official source.
+- (b) **Usage Saver,** only if you turn it on: downloading and updating the signed Usage Saver files from the add-ons folder of Plenara's public downloads repository on GitHub.
+- (c) **One-click setup,** only when you ask for it: downloading a Provider Tool from that tool's official source.
 
 3.2 Like any download, these requests show the service you connect to your IP address and basic technical details, such as your operating system, the app version and the files requested. GitHub handles them under the GitHub General Privacy Statement, and each official download source under its own policy. We do not receive logs of individual requests and do not use these connections to identify you. GitHub may show us total download counts for each release, which do not identify anyone.
 
@@ -70,7 +69,7 @@ Version 1.0. Draft for legal review, not yet in force.
 
 | Purpose | Data | PDPA basis | GDPR basis |
 | --- | --- | --- | --- |
-| Updates, Remote Configuration and Usage Saver downloads | Request details GitHub receives (section 3) | Contract (s. 24(3)); legitimate interest in keeping the app secure and working (s. 24(5)) | Contract (Art. 6(1)(b)); legitimate interest (Art. 6(1)(f)) |
+| Updates and Usage Saver downloads | Request details GitHub receives (section 3) | Contract (s. 24(3)); legitimate interest in keeping the app secure and working (s. 24(5)) | Contract (Art. 6(1)(b)); legitimate interest (Art. 6(1)(f)) |
 | Answering emails, bug reports and security reports you send us | Your email address and what you write | Legitimate interest (s. 24(5)); steps you ask for (s. 24(3)) | Legitimate interest (Art. 6(1)(f)); contract (Art. 6(1)(b)) |
 | Meeting a legal duty | Only what the law requires | Legal obligation (s. 24(6)) | Legal obligation (Art. 6(1)(c)) |
 
@@ -98,7 +97,7 @@ Version 1.0. Draft for legal review, not yet in force.
 7.1 Plenara is built to keep your data on your device and to limit what can reach it:
 
 - official installers and updates are published only on the official Plenara-AI release page on GitHub, with their checksums and VirusTotal scan links, are downloaded over encrypted connections, and Plenara checks each update's checksum before installing it. The installers are not code-signed yet, so Windows may show a SmartScreen warning the first time you run one;
-- Plenara checks the digital signature of Remote Configuration and Usage Saver files before using them;
+- Plenara checks the digital signature of Usage Saver files before using them;
 - Usage Saver is designed to contain configuration and text only, not programs; and
 - Plenara is designed not to ask for or store your Provider passwords, and not to read the login data Provider Tools keep.
 

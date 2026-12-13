@@ -1,6 +1,6 @@
 # Plenara Terms of Service
 
-Version 1.0. Last updated December 12, 2026. Draft for legal review, not yet in force.
+Version 1.0. Last updated December 13, 2026. Draft for legal review, not yet in force.
 
 **Key points.** This summary is only a guide. The full Terms below control if anything differs.
 
@@ -24,14 +24,13 @@ Version 1.0. Last updated December 12, 2026. Draft for legal review, not yet in 
 
 ## 2. Definitions
 
-- **"Plenara" or "the app":** the Plenara desktop software, its installers and setup program, updates, Remote Configuration, Usage Saver, documentation, name and logo, and any part or copy of them.
+- **"Plenara" or "the app":** the Plenara desktop software, its installers and setup program, updates, Usage Saver and other add-ons, documentation, name and logo, and any part or copy of them.
 - **"Provider":** a company that offers an AI service Plenara can work with, such as Anthropic, OpenAI, Google, GitHub (Microsoft) or xAI.
 - **"Provider Tool":** a Provider's own command-line tool or software, such as Claude Code, Codex CLI, Antigravity, Gemini CLI, GitHub Copilot CLI or Grok Build.
 - **"Provider Account":** your account and subscription with a Provider.
 - **"Your Content":** your prompts, files, attachments, chats, notes, rules and settings.
 - **"AI Output":** any text, code, file, command or action produced by a Provider or a Provider Tool.
 - **"Usage Saver":** the optional pack of files described in section 11.
-- **"Remote Configuration":** the settings Plenara downloads from the Owner's GitHub repositories, described in section 13.
 - **"Third-Party Services":** Providers, Provider Tools, MCP servers, GitHub and any other software or service not made by the Owner.
 
 ## 3. Eligibility
@@ -74,7 +73,7 @@ Version 1.0. Last updated December 12, 2026. Draft for legal review, not yet in 
 - (c) reverse engineer, decompile, disassemble, unpack its app archive, extract its bytecode or source code, or otherwise try to discover its source code, structure or algorithms;
 - (d) distribute, publish, upload, share, sell, rent, lease, lend, sublicense, mirror or host Plenara or its installers, except by sharing a link to the official release page;
 - (e) remove, change or hide any copyright, trademark, licence or other notice, or the Plenara name or logo;
-- (f) get around, disable or interfere with any security, integrity, signature or anti-tampering measure, the updater, the minimum-version check, Remote Configuration or any kill switch;
+- (f) get around, disable or interfere with any security, integrity, signature or anti-tampering measure, the updater or the update checks;
 - (g) use Plenara's code, design, look and feel, or anything learned from studying them, to build or improve a competing product, or as training data for any AI model;
 - (h) rebrand or white-label Plenara, or present Plenara or a modified version of it as your own or anyone else's;
 - (i) use Plenara in a way that breaks any Provider's terms, policies or limits (section 8) or any law;
@@ -133,7 +132,7 @@ Version 1.0. Last updated December 12, 2026. Draft for legal review, not yet in 
 
 ## 11. Usage Saver
 
-11.1 Usage Saver is an optional pack of configuration and text files, published at https://github.com/darealKin/Plenara-AI/tree/main/usage-saver, that Plenara can apply to try to reduce how much of your Provider limits you use.
+11.1 Usage Saver is an optional pack of configuration and text files, published at https://github.com/darealKin/Plenara-AI/tree/main/addons/usage-saver, that Plenara can apply to try to reduce how much of your Provider limits you use.
 
 11.2 You choose whether to turn Usage Saver on when you add an account. The option is pre-selected, and you can untick it. You can turn it off or remove it at any time in the app.
 
@@ -152,7 +151,7 @@ Version 1.0. Last updated December 12, 2026. Draft for legal review, not yet in 
 12.3 Plenara itself makes only these network connections:
 
 - (a) to the Provider you use, through its Provider Tool, which sends your prompts, attachments and context to that Provider under the Provider's privacy policy;
-- (b) to GitHub, to check for and download updates, Remote Configuration and Usage Saver files;
+- (b) to GitHub, to check for and download updates and Usage Saver files;
 - (c) to a Provider's official download site, when you choose a one-click install of its Provider Tool in Plenara, to download that tool; and
 - (d) to any MCP server or other service you set up yourself.
 
@@ -164,21 +163,15 @@ Provider Tools and MCP servers are separate programs. They may make their own co
 
 12.6 Uninstalling Plenara may not delete its local data. You can delete it by removing Plenara's data folder: `%APPDATA%\Plenara` on Windows, or `~/.config/Plenara` on Linux.
 
-## 13. Updates, Remote Configuration and kill switches
+## 13. Updates and Settings > Config
 
 13.1 Plenara checks for updates automatically and may download and install them, including security fixes, without asking you each time. You agree to this. Updates are part of Plenara, and these Terms apply to them.
 
-13.2 Plenara downloads Remote Configuration from the Owner's GitHub repositories. Remote Configuration can:
+13.2 In Settings > Config you can set a minimum version, a banner and Provider integrations to switch off. These are saved only on your computer, Plenara does not download them, and they collect no data.
 
-- (a) require a minimum version, so that older versions stop working until you update;
-- (b) show notices or banners in the app; and
-- (c) switch off a feature or a Provider integration (a "kill switch"), for example when a Provider changes its tool or terms, a security problem is found, or the law requires it.
+13.3 The Owner may stop supporting older versions, or a Provider integration, at any time, for example when a Provider changes its tool or terms, a security problem is found, or the law requires it, and will say so on the release page where possible.
 
-13.3 The Owner may use these controls at any time, acting in good faith, and without advance notice where the reason is urgent.
-
-13.4 Remote Configuration contains only settings and messages. It does not collect data from your computer.
-
-13.5 You must not block, alter or fake updates or Remote Configuration to keep using a version or feature that has been switched off. If you block them, Plenara may stop working, and the Owner is not responsible for problems with versions that are out of date.
+13.4 You must not block, alter or fake updates to keep using a version that is no longer supported. If you do, the Owner is not responsible for problems with versions that are out of date.
 
 13.6 Official Plenara installers and updates are published only on the official Plenara-AI release page on GitHub (section 5.2), with their checksums and VirusTotal scan links, and Plenara checks each update's checksum before installing it. The installers are not code-signed yet, so Windows may show a SmartScreen warning ("Windows protected your PC") the first time you run one. Install Plenara and its updates only from the official sources in section 5.2.
 
@@ -204,15 +197,15 @@ Provider Tools and MCP servers are separate programs. They may make their own co
 
 16.2 Your licence ends automatically, without notice, if you breach section 3, 6 or 21, or seriously breach any other section.
 
-16.3 The Owner may suspend or end your licence, or stop offering Plenara to anyone, at any time, by notice in the app, on the release page or through Remote Configuration.
+16.3 The Owner may suspend or end your licence, or stop offering Plenara to anyone, at any time, by notice in the app or on the release page.
 
-16.4 When your licence ends, you must stop using Plenara and delete every copy. The Owner may use kill switches or minimum-version settings to stop the app from working.
+16.4 When your licence ends, you must stop using Plenara and delete every copy.
 
 16.5 Ending the licence does not affect rights or duties that arose before it ended. Sections 2, 6, 8.6, 10, 15, 16.4, 16.5 and 17 to 24 continue to apply after it ends.
 
 ## 17. No warranty
 
-17.1 To the maximum extent permitted by law, Plenara, including Usage Saver and Remote Configuration, is provided "as is" and "as available", with all faults, and without any warranty, condition or guarantee of any kind, whether express or implied. This includes any warranty of merchantability, quality, fitness for a particular purpose, accuracy, title, non-infringement, compatibility, security or availability, and any promise that Plenara will be error-free, virus-free or uninterrupted.
+17.1 To the maximum extent permitted by law, Plenara, including Usage Saver, is provided "as is" and "as available", with all faults, and without any warranty, condition or guarantee of any kind, whether express or implied. This includes any warranty of merchantability, quality, fitness for a particular purpose, accuracy, title, non-infringement, compatibility, security or availability, and any promise that Plenara will be error-free, virus-free or uninterrupted.
 
 17.2 The Owner does not promise that Plenara will work with any Provider Tool, keep working after a Provider change, save usage, keep your data safe, or be supported, maintained or updated.
 
@@ -304,7 +297,7 @@ The Owner is not responsible for any delay or failure caused by events beyond th
 
 24.8 **Interpretation.** "Including" means "including without limitation". Headings and the key points summary are for convenience only and do not change the meaning of any section. Words in the singular include the plural.
 
-24.9 **Notices.** The Owner may give you notice in the app, on the release page or through Remote Configuration. Legal notices to the Owner must be sent by email to official.plenara.app@gmail.com. A GitHub issue or comment is not a valid legal notice.
+24.9 **Notices.** The Owner may give you notice in the app or on the release page. Legal notices to the Owner must be sent by email to official.plenara.app@gmail.com. A GitHub issue or comment is not a valid legal notice.
 
 24.10 **Records.** Plenara records on your computer which version of these Terms you accepted and when. Electronic copies of these Terms and of your acceptance are valid evidence.
 
