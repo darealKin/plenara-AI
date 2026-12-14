@@ -1,6 +1,6 @@
 # Plenara Privacy Notice
 
-Last updated: December 13, 2026
+Last updated: December 14, 2026
 
 Version 1.0. Draft for legal review, not yet in force.
 
@@ -10,7 +10,7 @@ Version 1.0. Draft for legal review, not yet in force.
 
 1.1 Plenara is a free desktop app for Windows and Linux made by darealKin, the independent developer of Plenara ("we", "us"). For any personal data we receive ourselves, such as an email you send us, we are the data controller.
 
-1.2 This notice explains what personal data Plenara handles, where it goes and what your rights are. It forms part of the [Plenara Terms of Service](https://github.com/darealKin/Plenara-AI/blob/main/addons/TERMS.md) (section 1.4 of the Terms). Capitalised words, such as Provider, Provider Tool, Usage Saver and Remote Configuration, have the same meaning as in the Terms.
+1.2 This notice explains what personal data Plenara handles, where it goes and what your rights are. It forms part of the [Plenara Terms of Service](https://github.com/darealKin/Plenara-AI/blob/main/TERMS.md) (section 1.4 of the Terms). Capitalised words, such as Provider, Provider Tool, Usage Saver and Remote Configuration, have the same meaning as in the Terms.
 
 1.3 Plenara is not made or endorsed by any AI company. This notice does not cover how Providers, Provider Tools, GitHub or other third parties handle your data. Their own privacy policies do.
 
@@ -30,8 +30,11 @@ Version 1.0. Draft for legal review, not yet in force.
 - whether Claude Code reported that an account's plan can't use it, and a limit's reset time if you note one from the web chat yourself;
 - crash-recovery drafts, so an unsent message can be restored after a crash;
 - your Shared memory notes, if you add any: short notes about you that you write yourself or save with "Remember this". Plenara never adds a note by itself. You can edit or delete notes, or turn memory off, on the Memory page;
+- for chats in Read & edit on a Git repository: the chat's branch name and base branch, the link to its pull request if you open one, and for each answer the Git ids of the folder's state before and after it and the list of files it changed, so you can see and undo what each answer changed. To work this out, Plenara saves those states as Git objects inside that repository's own .git folder, without touching what you have staged. Git removes the ones no commit uses during its normal clean-up, usually after about two weeks. If you give a chat its own folder, Plenara makes a Git worktree for it in a "worktrees" folder in its data folder, which stays until you remove it from the chat's Git panel or delete it;
 - your projects, if you make any: each project's name, instructions, folder, file access setting and project notes, and which chats and task chats belong to it;
 - personal usage stats for the home screen, if you keep them on: counts only, such as how many messages you sent to each AI per day, the hours you use Plenara, limits hit and Compare picks, never the text of your messages. You can turn them off in Settings or reset them at any time;
+- if you use voice input, your voice input settings (on, off or ask first, the speech model and the language you speak) and the speech model files Plenara downloads for it (section 2.6). No recording of your voice is kept;
+- if you use More AIs (section 2.7): a copy of the public list of AIs, which AIs you added, and the program files of any AI you download there. Each of those AIs keeps its own sign-in in its own files, and Plenara doesn't read them;
 - a record of which version of the Terms you accepted and when (Terms section 24.10); and
 - safety copies of the data above, which Plenara takes just before you restore a backup, so you can put your earlier data back. It keeps the five newest and deletes older ones.
 
@@ -41,28 +44,37 @@ Version 1.0. Draft for legal review, not yet in force.
 
 2.5 This data stays under your control. We cannot see it, recover it or delete it for you.
 
+2.6 **Microphone and voice input.** Voice input is optional, and Plenara asks before you use it the first time. Plenara can use your microphone only while voice input is turned on, and only while you are recording a message: the mic button is red and a timer shows. It never uses your camera. What you say is turned into text on your computer by the Whisper speech model, which runs inside Plenara. The sound is held in your computer's memory only until it has been turned into text and is then thrown away: Plenara never saves it, and it is never sent to us, to an AI Provider or to anyone else. The text goes into the message box, where you can change or delete it before you send it. Only the message you send goes to the Provider you chose, as in section 4.1. You can turn voice input off in Settings, and on Windows you can also block Plenara's microphone access in Windows Settings > Privacy & security > Microphone.
+
+2.7 **More AIs.** The More AIs page lists coding AIs from the public Agent Client Protocol list, published by the Agent Client Protocol project. Each one is a separate program made by its own maker, not by us, and it works like a Provider Tool (section 4.2). You sign in to it through its maker's own sign-in, in that AI's own window, terminal or web page. Plenara never asks for an API key or password for it, never shares one AI's sign-in with another, and never reuses another app's sign-in. Removing an AI from your list stops Plenara from running it; "Delete download" removes the program files Plenara downloaded for it.
+
 ## 3. Connections Plenara makes itself
 
-3.1 Apart from running the Provider Tools you choose (section 4), Plenara itself connects to the internet only for these purposes:
+3.1 Apart from running the Provider Tools you choose and, when you press a Git button, your own Git tools (section 4), Plenara itself connects to the internet only for these purposes:
 
 - (a) **Updates:** checking for and downloading new versions from the official Plenara releases repository on GitHub.
 - (b) **Remote Configuration:** downloading signed settings from GitHub, such as the minimum version, notice banners and kill switches. Remote Configuration contains only settings and messages and collects nothing from your computer.
 - (c) **Usage Saver,** only if you turn it on: downloading and updating the signed Usage Saver files from Plenara's public downloads repository on GitHub.
 - (d) **One-click setup,** only when you ask for it: downloading a Provider Tool from that tool's official source.
+- (e) **Speech model for voice input,** only if you turn voice input on: downloading the Whisper speech model files you picked (about 45 to 260 MB) once from Hugging Face (huggingface.co), the site that publishes them. Plenara asks only for the model's files and sends nothing about you or your voice. After that, voice input works without the internet. Settings > Voice input shows the downloaded models and lets you delete them.
+- (f) **More AIs list:** downloading the public Agent Client Protocol list of AIs from cdn.agentclientprotocol.com, at most once a day while Plenara is open, or when you press "Check for new AIs". Plenara asks only for the list and sends nothing about you.
+- (g) **More AIs programs,** only when you ask for them: when you press Download for an AI on the More AIs page, downloading that AI's program from the address its maker gives in the list, and checking it against the checksum in the list where there is one. Some AIs instead run as a package that the npx or uvx tool on your computer fetches from npm or PyPI the first time you use it.
 
-3.2 Like any download, these requests show the service you connect to your IP address and basic technical details, such as your operating system, the app version and the files requested. GitHub handles them under the GitHub General Privacy Statement, and each official download source under its own policy. We do not receive logs of individual requests and do not use these connections to identify you. GitHub may show us total download counts for each release, which do not identify anyone.
+3.2 Like any download, these requests show the service you connect to your IP address and basic technical details, such as your operating system, the app version and the files requested. GitHub handles them under the GitHub General Privacy Statement, Hugging Face under its own privacy policy, and each official download source, including the Agent Client Protocol project, npm, PyPI and each More AIs maker, under its own policy. We do not receive logs of individual requests and do not use these connections to identify you. GitHub may show us total download counts for each release, which do not identify anyone.
 
 3.3 Plenara sends no telemetry, analytics or usage statistics to us or to anyone else. Your personal usage stats (section 2.2) never leave your computer. Links you choose to open, such as a Provider's website, open in your own web browser. An AI's web chat that you open inside Plenara connects only to that Provider's own website and its sign-in pages; links to anywhere else ask first and open in your own web browser.
 
 ## 4. Who else receives your data, and why
 
-4.1 **AI Providers.** When you send a message, the Provider Tool you chose sends your prompt, any files you attach and the context of the chat to its Provider, such as Anthropic, OpenAI, Google, GitHub (Microsoft) or xAI. Compare mode and ask another AI send it to each Provider you pick. If Shared memory is on, Plenara also puts your memory notes before the first message of each new chat or AI session, so those notes go to that Provider too. You can turn memory off for one chat or for every chat. If "Name chats with AI" is on in Settings, after the first answer in a new chat Plenara sends the first message and the start of that answer once more to the same Provider, in a hidden message that asks only for a short title. You can turn this off, and the chat is then named from its first message on your computer. In a project, Plenara also puts the project's instructions and notes before the first message of each chat or AI session in that project, and again after you change them. A project's coordinator chat also gets the result of each task chat when it finishes, and each task chat gets the task the coordinator wrote for it, so one project can send parts of your work to several Providers. Each Provider handles that data under its own terms and privacy policy, including its own rules on retention and model training. We do not control this and cannot see it.
+4.1 **AI Providers.** When you send a message, the Provider Tool you chose sends your prompt, any files you attach and the context of the chat to its Provider, such as Anthropic, OpenAI, Google, GitHub (Microsoft) or xAI. For an AI you added on the More AIs page, Plenara gives that AI your message, any files you attach and, depending on the chat's file access setting, access to the chat's folder; what that AI then sends, and to whom, is up to its maker. Compare mode and ask another AI send it to each Provider you pick. In Auto mode, Plenara chooses that Provider and model for you on your computer, from your message and the usage it already shows; working out the choice sends nothing anywhere, and only the chosen Provider receives the message. If Shared memory is on, Plenara also puts your memory notes before the first message of each new chat or AI session, so those notes go to that Provider too. You can turn memory off for one chat or for every chat. If "Name chats with AI" is on in Settings, after the first answer in a new chat Plenara sends the first message and the start of that answer once more to the same Provider, in a hidden message that asks only for a short title. You can turn this off, and the chat is then named from its first message on your computer. In a project, Plenara also puts the project's instructions and notes before the first message of each chat or AI session in that project, and again after you change them. A project's coordinator chat also gets the result of each task chat when it finishes, and each task chat gets the task the coordinator wrote for it, so one project can send parts of your work to several Providers. Each Provider handles that data under its own terms and privacy policy, including its own rules on retention and model training. We do not control this and cannot see it.
 
 4.2 **Provider Tools and MCP servers.** These are separate programs. They may make their own connections and collect their own data, including their own telemetry, under their own policies. Check each tool's settings if you want to limit this.
 
-4.3 **GitHub and official download sources** receive the request details described in section 3.
+4.3 **Your Git remotes.** Plenara never pushes, fetches or opens a pull request by itself. Only when you press Push, Commit & push or Open pull request in a chat's Git panel, Plenara runs the git and GitHub CLI (gh) programs already on your computer, which send that branch's commits, and the pull request's title and description, to the remote you set up (such as GitHub), with the sign-in those programs already have. Plenara doesn't ask for, read or store Git passwords or tokens. Without gh, Open pull request opens GitHub's own page for it in your web browser. That remote handles the data under its own terms and privacy policy.
 
-4.4 We do not sell, rent or share your personal data, and we do not use it for advertising or profiling.
+4.4 **GitHub, Hugging Face and official download sources** receive the request details described in section 3.
+
+4.5 We do not sell, rent or share your personal data, and we do not use it for advertising or profiling.
 
 ## 5. Legal bases
 
@@ -70,7 +82,7 @@ Version 1.0. Draft for legal review, not yet in force.
 
 | Purpose | Data | PDPA basis | GDPR basis |
 | --- | --- | --- | --- |
-| Updates, Remote Configuration and Usage Saver downloads | Request details GitHub receives (section 3) | Contract (s. 24(3)); legitimate interest in keeping the app secure and working (s. 24(5)) | Contract (Art. 6(1)(b)); legitimate interest (Art. 6(1)(f)) |
+| Updates, Remote Configuration, Usage Saver and speech model downloads | Request details GitHub or Hugging Face receives (section 3) | Contract (s. 24(3)); legitimate interest in keeping the app secure and working (s. 24(5)) | Contract (Art. 6(1)(b)); legitimate interest (Art. 6(1)(f)) |
 | Answering emails, bug reports and security reports you send us | Your email address and what you write | Legitimate interest (s. 24(5)); steps you ask for (s. 24(3)) | Legitimate interest (Art. 6(1)(f)); contract (Art. 6(1)(b)) |
 | Meeting a legal duty | Only what the law requires | Legal obligation (s. 24(6)) | Legal obligation (Art. 6(1)(c)) |
 
@@ -91,7 +103,7 @@ Version 1.0. Draft for legal review, not yet in force.
 
 6.4 If you email us, we keep your message only as long as we need to deal with it, and delete it within 12 months after the matter is closed, unless we must keep it longer to meet a legal duty or to deal with a legal claim.
 
-6.5 GitHub, official download sources and AI Providers keep data under their own retention rules.
+6.5 GitHub, Hugging Face, official download sources and AI Providers keep data under their own retention rules.
 
 ## 7. Security
 
@@ -116,7 +128,7 @@ Version 1.0. Draft for legal review, not yet in force.
 
 ## 9. International transfers
 
-9.1 We are based in Thailand. When you use Plenara, your computer connects directly to GitHub, to official download sources and, through Provider Tools, to AI Providers. These services may store and process data in the United States and other countries, under the transfer safeguards described in their own privacy policies.
+9.1 We are based in Thailand. When you use Plenara, your computer connects directly to GitHub, to Hugging Face if you use voice input, to official download sources and, through Provider Tools, to AI Providers. These services may store and process data in the United States and other countries, under the transfer safeguards described in their own privacy policies.
 
 9.2 If we receive your personal data, for example by email, our email provider may store it outside Thailand. Where we transfer personal data out of Thailand, we do so only as sections 28 and 29 of the PDPA allow, and for data covered by the GDPR, with the safeguards it requires.
 

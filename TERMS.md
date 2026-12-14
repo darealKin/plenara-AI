@@ -1,6 +1,6 @@
 # Plenara Terms of Service
 
-Version 1.0. Last updated December 13, 2026. Draft for legal review, not yet in force.
+Version 1.0. Last updated December 14, 2026. Draft for legal review, not yet in force.
 
 **Key points.** This summary is only a guide. The full Terms below control if anything differs.
 
@@ -160,7 +160,7 @@ Provider Tools and MCP servers are separate programs. They may make their own co
 
 12.4 Connections to GitHub show GitHub your IP address and basic technical details, such as your operating system and app version. GitHub handles them under the GitHub Privacy Statement. The Owner does not use these connections to identify you.
 
-12.5 If you send the Owner personal data, for example in an email or bug report, the [Plenara Privacy Notice](https://github.com/darealKin/Plenara-AI/blob/main/addons/PRIVACY.md), available in the app's Settings and on the release page, explains how it is handled and your rights, including under Thailand's Personal Data Protection Act B.E. 2562 (2019). GitHub issues are public, so do not post personal data, passwords, tokens or Your Content in them.
+12.5 If you send the Owner personal data, for example in an email or bug report, the [Plenara Privacy Notice](https://github.com/darealKin/Plenara-AI/blob/main/PRIVACY.md), available in the app's Settings and on the release page, explains how it is handled and your rights, including under Thailand's Personal Data Protection Act B.E. 2562 (2019). GitHub issues are public, so do not post personal data, passwords, tokens or Your Content in them.
 
 12.6 Uninstalling Plenara may not delete its local data. You can delete it by removing Plenara's data folder: `%APPDATA%\Plenara` on Windows, or `~/.config/Plenara` on Linux.
 
@@ -171,8 +171,9 @@ Provider Tools and MCP servers are separate programs. They may make their own co
 13.2 Plenara downloads Remote Configuration from the Owner's GitHub repositories. Remote Configuration can:
 
 - (a) require a minimum version, so that older versions stop working until you update;
-- (b) show notices or banners in the app; and
-- (c) switch off a feature or a Provider integration (a "kill switch"), for example when a Provider changes its tool or terms, a security problem is found, or the law requires it.
+- (b) show notices or banners in the app;
+- (c) set which Provider integrations are on or off by default, which you can change in the app's Settings, under Config; and
+- (d) switch off or remove a feature or a Provider integration for everyone (a "kill switch"), for example when a Provider changes its tool or terms, a security problem is found, or the law requires it. You cannot switch back on a Provider integration that has been removed this way.
 
 13.3 The Owner may use these controls at any time, acting in good faith, and without advance notice where the reason is urgent.
 
